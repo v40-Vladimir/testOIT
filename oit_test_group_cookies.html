@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тест по ОИТ</title>
+<meta name="claude:search" content="Тест по ОИТ — 100 вопросов по информационным технологиям.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--tx:#f4f6ff;--mu:#b4bde6;--gold:#ffd86b;--red:#ff5a6e;--bd:rgba(255,255,255,.2);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:#0b1437}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:64px 14px 32px;position:relative;overflow-x:hidden;background:radial-gradient(900px 500px at 15% -5%,#43308f 0,transparent 60%),radial-gradient(800px 500px at 95% 5%,#8a2455 0,transparent 55%),linear-gradient(180deg,#0b1437,#101c4a 55%,#0a1230);background-attachment:fixed}
+body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+body::before{background:#3b82f6;left:-20vmax;bottom:-25vmax}
+body::after{background:#e11d48;right:-25vmax;top:10vmax;animation-delay:-9s}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gl{position:fixed;left:0;right:0;top:0;padding-top:env(safe-area-inset-top,0px);display:flex;justify-content:space-around;z-index:3;pointer-events:none;height:calc(34px + env(safe-area-inset-top,0px))}
+.gl::before{content:"";position:absolute;left:-2%;right:-2%;top:calc(env(safe-area-inset-top,0px) + 2px);height:12px;border-bottom:2px solid #263363;border-radius:0 0 50% 50%/0 0 100% 100%}
+.gl i{display:block;width:11px;height:17px;margin-top:8px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blink 2.2s ease-in-out infinite;animation-delay:var(--d)}
+.w{width:100%;max-width:660px;position:relative;z-index:1}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--bd);border-radius:26px;padding:28px 26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28);position:relative;animation:rise .6s ease both}
+.card::before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h1{font-size:30px;line-height:1.15;margin:4px 0 10px;color:var(--gold);background:linear-gradient(90deg,#ffd86b,#fff 50%,#ff9bb0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tree{font-size:56px;line-height:1;display:inline-block;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(255,216,107,.45))}
+.ny{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:99px;background:rgba(255,216,107,.14);border:1px solid rgba(255,216,107,.4);color:var(--gold);font-size:14px}
+.ny:empty{display:none}
+.mu{color:var(--mu);line-height:1.55}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 20px;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,#ff5a6e 0 10px,#fff 10px 20px);background-size:28px 28px;animation:slide 1s linear infinite;transition:width .45s ease;box-shadow:0 0 14px rgba(255,90,110,.7)}
+.q{font-size:20px;line-height:1.4;margin:0 0 18px;font-weight:650}
+#game.fx{animation:rise .4s ease both}
+.o{display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:rgba(255,255,255,.07);border:1.5px solid var(--bd);border-radius:15px;padding:14px 16px;margin-bottom:11px;cursor:pointer;overflow-wrap:anywhere;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;animation:pop .45s both}
+.o:nth-child(1){animation-delay:.04s}.o:nth-child(2){animation-delay:.1s}.o:nth-child(3){animation-delay:.16s}.o:nth-child(4){animation-delay:.22s}
+.o:hover{border-color:var(--gold);background:rgba(255,216,107,.1);transform:translateX(5px);box-shadow:0 0 22px rgba(255,216,107,.28)}
+.o:active{transform:scale(.985)}
+.b{background:linear-gradient(135deg,#ff6b81,#e11d48);color:#fff;border:0;border-radius:15px;padding:14px 26px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(225,29,72,.5);transition:transform .18s,box-shadow .18s;margin-top:6px}
+.b:hover:not(:disabled){transform:translateY(-2px) scale(1.03);box-shadow:0 14px 34px rgba(225,29,72,.65)}
+.b:disabled{opacity:.5;cursor:default}
+.o:focus-visible,.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.big{font-size:96px;font-weight:800;line-height:1;margin:8px 0 12px;color:var(--gold);text-shadow:0 0 30px rgba(255,216,107,.7),0 0 70px rgba(255,216,107,.35);animation:float 2.8s ease-in-out infinite}
+.hide{display:none}
+@keyframes blink{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slide{to{background-position:28px 0}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:480px){.card{padding:22px 18px}h1{font-size:25px}.q{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.name-label{display:block;margin:22px 0 8px;font-weight:800;color:#9be5ff}
+.name-input{display:block;width:100%;max-width:520px;margin:0 auto 8px;padding:14px 16px;border-radius:13px;border:1px solid rgba(142,194,230,.35);background:rgba(255,255,255,.07);color:#f4f6ff;font:inherit;outline:none}
+.name-input:focus{border-color:#75dfff;box-shadow:0 0 0 3px rgba(117,223,255,.14)}
+.name-input::placeholder{color:#8998b8}
+.name-error{min-height:1.2em;color:#ff9da8;margin:0 0 8px}
+.certificate-btn{margin:12px 8px 18px;background:linear-gradient(120deg,#287da9,#6756b8)}
+
+/* Защита текста теста от обычного выделения мышью */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+input, textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+</style>
+
+<style>
+:root{--tx:#edf4ff;--mu:#91a4c4;--gold:#70e1ff;--red:#7c6cff;--bd:rgba(148,180,230,.16);color-scheme:dark}
+html{background:#070b16}
+body{min-height:100vh;padding:54px 18px 42px;align-items:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;
+background:radial-gradient(ellipse at 12% 8%,rgba(51,92,190,.25),transparent 36%),
+radial-gradient(ellipse at 88% 85%,rgba(107,67,210,.2),transparent 34%),#070b16}
+body:before,body:after{content:"";position:fixed;width:430px;height:430px;border-radius:50%;filter:blur(100px);opacity:.2;z-index:0;pointer-events:none}
+body:before{background:#2368ff;left:-250px;top:15%}
+body:after{background:#8b5cf6;right:-260px;bottom:0}
+.w{max-width:760px}
+.card{background:linear-gradient(145deg,rgba(18,29,53,.96),rgba(10,17,34,.96));border:1px solid rgba(126,164,230,.2);
+border-radius:28px;padding:clamp(24px,5vw,46px);backdrop-filter:blur(18px);
+box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06);animation:rise .55s ease both}
+.card:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#70e1ff,transparent)}
+.game-layout,.top,.bar{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#8da8d1;font-size:11px;font-weight:800;letter-spacing:2.4px;margin-bottom:22px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#61e7c2;box-shadow:0 0 14px #61e7c2}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.7px;margin:0 0 20px;color:#f4f7ff;background:none;-webkit-text-fill-color:initial}
+.accent{color:#70e1ff}
+.mu{color:var(--mu);line-height:1.75;font-size:15px}
+#cnt{margin:22px 0 18px;color:#c5d5ef;font-weight:650}
+.b{background:linear-gradient(110deg,#5b8cff,#8068f5);color:white;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 25px;
+font-size:15px;font-weight:750;letter-spacing:.2px;box-shadow:0 10px 30px rgba(75,105,230,.25);transition:.2s}
+.b:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(75,105,230,.4)}
+.top{font-size:13px;font-weight:700;color:#9eb3d6}
+.bar{height:7px;background:rgba(255,255,255,.08);border-radius:99px;margin:15px 0 30px;overflow:hidden}
+.bar i{background:linear-gradient(90deg,#5b8cff,#70e1ff);background-size:auto;animation:none;box-shadow:0 0 16px rgba(112,225,255,.4)}
+.q{font-size:clamp(20px,3vw,25px);line-height:1.4;letter-spacing:-.4px;margin-bottom:24px;color:#f4f7ff}
+.o{display:flex;align-items:center;min-height:58px;text-align:left;background:rgba(115,145,195,.07);border:1px solid rgba(145,174,220,.17);
+border-radius:14px;padding:15px 18px;margin-bottom:12px;font-size:15px;line-height:1.45;transition:all .18s}
+.o:hover{border-color:#70e1ff;background:rgba(112,225,255,.09);transform:translateX(3px);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.big{font-size:104px;color:#70e1ff;text-shadow:0 0 38px rgba(112,225,255,.3);font-weight:850}
+#end{text-align:center}
+#end .mu:first-child{letter-spacing:2px;font-size:12px;font-weight:800;color:#8fa9d1}
+.hide{display:none}
+button:focus-visible{outline:2px solid #70e1ff;outline-offset:3px}
+@media(max-width:520px){body{padding:24px 12px}.card{border-radius:22px;padding:24px 19px}.q{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="winter-redesign">
+:root{--tx:#f5f8f2;--mu:#b8c8bc;--gold:#f4d58a;--red:#e85b58;--bd:rgba(222,239,222,.17);color-scheme:dark}
+html{background:#071711}
+body{min-height:100vh;padding:76px 18px 48px;align-items:center;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% -18%,rgba(36,111,75,.48),transparent 48%),
+radial-gradient(ellipse at 0% 100%,rgba(137,35,43,.23),transparent 36%),
+linear-gradient(145deg,#071711 0%,#0b2119 48%,#101a17 100%);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.2}
+body:before{width:420px;height:420px;background:#1f9a65;left:-240px;top:15%}
+body:after{width:430px;height:430px;background:#b33a3a;right:-260px;bottom:-10%}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.garland{position:fixed;z-index:2;top:0;left:0;right:0;height:55px;display:flex;justify-content:space-evenly;align-items:flex-start;padding:0 7%;pointer-events:none}
+.garland:before{content:"";position:absolute;left:-2%;right:-2%;top:-23px;height:62px;border-bottom:2px solid rgba(226,205,147,.42);border-radius:0 0 50% 50%}
+.garland i{position:relative;margin-top:12px;width:10px;height:15px;border-radius:50% 50% 45% 45%;background:#e8c66e;box-shadow:0 0 13px 4px rgba(232,198,110,.75);animation:twinkle 2.4s ease-in-out infinite}
+.garland i:nth-of-type(2n){background:#e66a60;box-shadow:0 0 13px 4px rgba(230,106,96,.65);animation-delay:-.8s}
+.garland i:nth-of-type(3n){background:#6bd3a0;box-shadow:0 0 13px 4px rgba(107,211,160,.6);animation-delay:-1.4s}
+.garland span{position:relative;margin-top:14px;color:#e8d39b;text-shadow:0 0 12px #e8d39b;font-size:18px}
+.w{max-width:790px}
+.card{position:relative;overflow:hidden;padding:clamp(25px,5vw,48px);border-radius:30px;
+background:linear-gradient(145deg,rgba(18,43,32,.96),rgba(8,24,18,.97));
+border:1px solid rgba(216,190,126,.25);backdrop-filter:blur(20px);
+box-shadow:0 32px 100px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.07),0 0 45px rgba(45,117,75,.08)}
+.card:before{content:"";position:absolute;left:7%;right:7%;top:0;height:2px;background:linear-gradient(90deg,transparent,#e9cc83,#f7e9bc,#e9cc83,transparent)}
+.card:after{content:"";position:absolute;top:-75px;right:-65px;width:190px;height:190px;border:1px solid rgba(234,207,144,.08);border-radius:50%;box-shadow:0 0 0 18px rgba(234,207,144,.025),0 0 0 38px rgba(234,207,144,.018);pointer-events:none}
+.holiday-head{display:flex;align-items:center;gap:16px;margin:0 0 28px;padding:15px 18px;border:1px solid rgba(226,201,141,.22);
+border-radius:18px;background:linear-gradient(100deg,rgba(190,55,55,.17),rgba(218,177,91,.08),rgba(35,119,78,.18));position:relative}
+.holiday-icon{font-size:38px;filter:drop-shadow(0 5px 12px rgba(224,187,101,.35));animation:treeGlow 3s ease-in-out infinite}
+.holiday-kicker{font-size:10px;letter-spacing:2.5px;font-weight:900;color:#e8cb88}
+.holiday-sub{font-size:14px;color:#dce7dc;margin-top:5px;font-weight:650}
+.holiday-sub span{color:#e8cb88;padding:0 5px}
+.snowflake{margin-left:auto;color:#e8d69e;font-size:30px;text-shadow:0 0 20px rgba(232,214,158,.6);animation:spin 15s linear infinite}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#91b5a0;font-size:10px;font-weight:850;letter-spacing:2.4px;margin-bottom:18px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#73d9a1;box-shadow:0 0 13px #73d9a1}
+h1{font-size:clamp(31px,5.5vw,49px);line-height:1.07;letter-spacing:-1.8px;margin:0 0 18px;color:#fff4d8;background:none;-webkit-text-fill-color:initial}
+.accent{background:linear-gradient(90deg,#f6df9f,#e8b95f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu{color:var(--mu);line-height:1.8;font-size:15px}
+#cnt{margin:23px 0 20px;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);color:#d7e5d8;font-weight:650}
+.b{background:linear-gradient(115deg,#b73f42,#e16b53 52%,#c88d48);color:#fffaf0;border:1px solid rgba(255,226,172,.35);border-radius:14px;padding:15px 27px;
+font-size:15px;font-weight:800;letter-spacing:.25px;box-shadow:0 10px 30px rgba(165,54,49,.25),inset 0 1px rgba(255,255,255,.2);transition:transform .2s,box-shadow .2s}
+.b:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 15px 38px rgba(190,75,56,.38)}
+.top{font-size:13px;font-weight:750;color:#c5d6c9}
+.bar{height:8px;background:rgba(255,255,255,.09);border-radius:99px;margin:16px 0 30px;overflow:hidden}
+.bar i{background:linear-gradient(90deg,#b84948,#e9c879,#6fc59a);background-size:auto;animation:none;box-shadow:0 0 16px rgba(226,190,112,.25)}
+.q{font-size:clamp(20px,3vw,26px);line-height:1.42;letter-spacing:-.4px;margin:0 0 24px;color:#fff8e9}
+.o{display:flex;align-items:center;min-height:58px;text-align:left;background:rgba(238,247,232,.045);border:1px solid rgba(202,225,202,.15);
+border-radius:14px;padding:15px 18px;margin-bottom:12px;font-size:15px;line-height:1.5;transition:all .2s}
+.o:hover{border-color:rgba(233,203,133,.75);background:rgba(221,184,105,.09);transform:translateX(4px);box-shadow:0 8px 25px rgba(0,0,0,.18)}
+.o:active{transform:scale(.99)}
+#end{text-align:center}
+#end .mu{color:#d7c89f}
+.result-spark{font-size:25px;letter-spacing:12px;color:#e8ca85;margin-bottom:15px;text-shadow:0 0 18px rgba(232,202,133,.4)}
+.big{font-size:clamp(90px,16vw,120px);color:#f0d48e;text-shadow:0 0 38px rgba(232,202,133,.3);font-weight:900}
+.hide{display:none}
+button:focus-visible{outline:2px solid #f0d48e;outline-offset:3px}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+@keyframes treeGlow{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){body{padding:65px 12px 25px}.card{border-radius:23px;padding:24px 19px}.holiday-head{padding:13px}.holiday-icon{font-size:32px}.q{font-size:20px}.garland{padding:0 3%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="ultimate-winter-ui">
+:root{--tx:#f7f5ec;--mu:#b8c9bc;--gold:#e8c879;--red:#c95b50;--bd:rgba(232,211,157,.2)}
+html{scroll-behavior:smooth;background:#06140f}
+body{padding:82px 20px 58px;background:
+ radial-gradient(ellipse at 50% 0%,rgba(44,119,78,.32),transparent 42%),
+ radial-gradient(ellipse at 100% 38%,rgba(159,54,49,.15),transparent 30%),
+ radial-gradient(ellipse at 0% 85%,rgba(190,148,72,.10),transparent 34%),#06140f}
+body:before{width:560px;height:560px;left:-340px;top:10%;background:#16764b;opacity:.16;filter:blur(125px)}
+body:after{width:520px;height:520px;right:-340px;bottom:-10%;background:#a22d36;opacity:.14;filter:blur(125px)}
+.w{max-width:820px;perspective:1200px}
+.card{isolation:isolate;border-radius:32px;padding:clamp(28px,5.5vw,58px);background:
+ linear-gradient(145deg,rgba(18,48,35,.97),rgba(7,25,18,.985) 68%),#0b2118;
+ border:1px solid rgba(226,198,130,.28);box-shadow:0 40px 120px rgba(0,0,0,.58),0 0 0 7px rgba(232,200,121,.025),inset 0 1px 0 rgba(255,255,255,.09);
+ transition:border-color .3s,box-shadow .3s}
+.card:before{z-index:-1;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 2%,#9d3e3b 22%,#e9cc83 50%,#5da77b 78%,transparent 98%)}
+.card:after{z-index:-1;top:auto;right:-75px;bottom:-110px;width:300px;height:300px;border:1px solid rgba(232,200,121,.09);box-shadow:0 0 0 24px rgba(232,200,121,.025),0 0 0 50px rgba(232,200,121,.018),0 0 0 78px rgba(232,200,121,.012)}
+#start{padding-top:clamp(28px,5vw,54px)}
+.holiday-head{margin-bottom:34px;padding:17px 20px;border-radius:20px;background:linear-gradient(105deg,rgba(167,52,52,.2),rgba(220,185,107,.1) 48%,rgba(38,118,76,.22));border-color:rgba(232,200,121,.28);box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.12)}
+.holiday-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,rgba(238,207,135,.19),rgba(238,207,135,.04));border:1px solid rgba(238,207,135,.23);font-size:31px}
+.holiday-kicker{font-size:10px;letter-spacing:3px;color:#f0d99d}
+.holiday-sub{font-size:15px;letter-spacing:.15px;color:#e4eadf}
+.snowflake{font-size:34px;color:#f1dba3}
+.eyebrow{width:max-content;max-width:100%;padding:9px 13px;border:1px solid rgba(112,193,145,.2);border-radius:99px;background:rgba(83,159,113,.09);letter-spacing:1.7px;font-size:10px;margin-bottom:22px}
+.live-dot{flex:none}
+h1{max-width:690px;font-size:clamp(35px,6.3vw,58px);letter-spacing:-2.3px;line-height:1.03;margin-bottom:22px;text-wrap:balance}
+.accent{background:linear-gradient(100deg,#f8e5ad,#d9ae5b 70%,#f7e5b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+#start>.mu:not(#cnt){max-width:650px;font-size:16px;line-height:1.85;color:#c1d0c3}
+#cnt{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:28px 0 20px;padding:12px 16px;border:1px solid rgba(229,204,145,.17);background:rgba(255,255,255,.035);border-radius:14px;font-size:13px;color:#e5d7b4}
+#cnt:before{content:'✦';color:#e8c879;font-size:15px}
+.b{position:relative;overflow:hidden;min-height:54px;padding:16px 31px;border-radius:15px;background:linear-gradient(110deg,#9f3439,#ce5d4d 48%,#b27b3d);border:1px solid rgba(255,231,184,.35);box-shadow:0 13px 34px rgba(134,42,38,.3),inset 0 1px rgba(255,255,255,.2);font-size:15px;letter-spacing:.35px}
+.b:before{content:'';position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent,rgba(255,255,255,.2),transparent);transition:transform .65s}
+.b:hover:not(:disabled):before{transform:translateX(120%)}
+.b:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 18px 40px rgba(154,58,47,.42),inset 0 1px rgba(255,255,255,.2)}
+#game .top{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#b8cbbd}
+#game .top span:first-child{padding:9px 12px;border:1px solid rgba(231,203,138,.18);background:rgba(231,203,138,.06);border-radius:10px;color:#e8d39e}
+#game .top span:last-child{margin-left:auto;color:#85cba0}
+.bar{height:10px;margin:17px 0 36px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.04);box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
+.bar i{position:relative;border-radius:99px;background:linear-gradient(90deg,#a83f42,#e8c879 55%,#6ac18d);box-shadow:0 0 20px rgba(224,190,115,.32)}
+.q{max-width:700px;font-size:clamp(22px,3.8vw,31px);line-height:1.35;letter-spacing:-.7px;margin-bottom:28px;text-wrap:pretty}
+#o{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o{position:relative;display:flex;align-items:center;min-height:76px;margin:0;padding:17px 18px 17px 20px;border-radius:17px;border:1px solid rgba(204,224,202,.14);background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.025));font-size:15px;line-height:1.5;color:#f0f3e9;box-shadow:inset 0 1px rgba(255,255,255,.035);animation:pop .4s both}
+.o:before{content:'';flex:none;width:7px;height:7px;margin-right:13px;border-radius:50%;background:#d9bd79;box-shadow:0 0 10px rgba(217,189,121,.45)}
+.o:hover{border-color:rgba(235,204,132,.72);background:linear-gradient(120deg,rgba(219,180,99,.13),rgba(255,255,255,.035));transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)}
+.o:active{transform:scale(.985)}
+#end .result-spark{font-size:29px;letter-spacing:16px;margin-bottom:22px}
+#end .mu:first-of-type{letter-spacing:3px;color:#e4d3a6}
+#end .big{margin:18px 0;font-size:clamp(100px,18vw,145px);line-height:.95;background:linear-gradient(180deg,#fff0bf,#d6ad5c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 10px 24px rgba(222,185,104,.2))}
+#end #m{max-width:520px;margin:0 auto 26px;color:#c5d3c5;font-size:16px}
+#err .mu{margin:18px 0 25px}
+.garland{height:62px;padding:0 9%}
+.garland:before{border-color:rgba(226,205,147,.34);height:68px}
+.garland i{width:9px;height:13px;box-shadow:0 0 17px 5px currentColor}
+@media(max-width:620px){body{padding:72px 12px 24px}.card{border-radius:24px;padding:25px 19px}.holiday-head{gap:12px;padding:13px}.holiday-icon{width:46px;height:46px;font-size:27px}.holiday-kicker{font-size:9px;letter-spacing:2px}.holiday-sub{font-size:13px}.snowflake{font-size:25px}h1{font-size:clamp(34px,10vw,47px);letter-spacing:-1.6px}#o{grid-template-columns:1fr;gap:10px}.o{min-height:62px;padding:14px 15px}.q{font-size:22px;margin-bottom:22px}.bar{margin-bottom:27px}#start>.mu:not(#cnt){font-size:14px}}
+@media(prefers-reduced-motion:reduce){.b:before{display:none}}
+</style>
+
+
+<style id="light-theme-override">
+:root{
+ --tx:#f4f5f8;--mu:#c2c8d3;--gold:#ffd0d0;--red:#f0525d;
+ --bd:rgba(255,255,255,.19);color-scheme:dark
+}
+html{background:#151b2a}
+body{
+ color:var(--tx);
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.10),transparent 38%),
+  radial-gradient(ellipse at 92% 88%,rgba(225,55,70,.18),transparent 38%),
+  linear-gradient(145deg,#202a3d,#293246 58%,#191f30);
+}
+body:before{background:#e5e9f0;opacity:.10}
+body:after{background:#e23e50;opacity:.15}
+.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.075));
+ border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.19);
+ backdrop-filter:blur(16px)
+}
+.card:before{background:linear-gradient(90deg,transparent,#fff 35%,#ef6670 65%,transparent)}
+.holiday-head{background:linear-gradient(105deg,rgba(255,255,255,.12),rgba(225,55,70,.12),rgba(255,255,255,.08));border-color:rgba(255,255,255,.2)}
+.holiday-kicker{color:#ffd0d0}
+.holiday-sub{color:#e0e4eb}
+.snowflake{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.35)}
+.eyebrow{color:#f0dfe1;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.live-dot{background:#ff6874;box-shadow:0 0 10px rgba(255,104,116,.65)}
+h1{color:#fff}
+.accent{background:linear-gradient(100deg,#fff 0%,#ffb8bd 45%,#f0525d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu,#start>.mu:not(#cnt){color:#c6ccd6}
+#cnt{color:#f4e8e9;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+#cnt:before{color:#ff8790}
+.top{color:#d4d9e2}
+#game .top span:first-child{color:#ffd5d8;background:rgba(240,82,93,.13);border:1px solid rgba(240,82,93,.24);border-radius:8px;padding:4px 8px}
+#game .top span:last-child{color:#fff}
+.bar{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 4px rgba(0,0,0,.22)}
+.bar i{
+ background:repeating-linear-gradient(45deg,#e83f50 0 12px,#fff 12px 24px,#f7a3aa 24px 30px);
+ background-size:42px 42px;
+ animation:candy-flow .9s linear infinite;
+ box-shadow:0 0 13px rgba(240,82,93,.48),0 0 7px rgba(255,255,255,.28)
+}
+@keyframes candy-flow{from{background-position:0 0}to{background-position:42px 0}}
+.q{color:#fff}
+.o{color:#f2f3f6;background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.055));border-color:rgba(255,255,255,.19);box-shadow:0 3px 12px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.08)}
+.o:before{background:#ff6570;box-shadow:0 0 9px rgba(255,101,112,.45)}
+.o:hover{border-color:#ff8c95;background:rgba(240,82,93,.13);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.b{color:#fff;background:linear-gradient(110deg,#d93648,#f06a73 58%,#fff0f1);border:1px solid rgba(255,255,255,.38);box-shadow:0 9px 24px rgba(197,43,59,.25)}
+.b:hover:not(:disabled){box-shadow:0 13px 28px rgba(197,43,59,.35)}
+#end .mu:first-of-type{color:#ffd0d0}
+#end .big{background:linear-gradient(180deg,#fff,#ff9ca5 55%,#e83f50);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+#end #m{color:#c6ccd6}
+.mistakes{display:none;max-width:760px;margin:30px auto 26px;text-align:left}
+.mistakes.show{display:block}
+.mistakes h2{font-size:clamp(20px,4vw,27px);margin:0 0 16px;color:#ffd0d0}
+.mistake-item{padding:16px 18px;margin:12px 0;border:1px solid rgba(255,156,165,.25);border-radius:16px;background:rgba(255,255,255,.045)}
+.mistake-item h3{font-size:16px;line-height:1.5;margin:0 0 12px;color:#f5f0f0}
+.mistake-item p{font-size:14px;line-height:1.6;margin:7px 0;color:#c6ccd6}
+.mistake-item .your-answer{color:#ff9ca5}
+.mistake-item .right-answer{color:#b9f0cf}
+.mistakes-empty{padding:14px;border:1px solid rgba(185,240,207,.25);border-radius:14px;color:#b9f0cf}
+#end .result-spark{color:#ff9ca5;text-shadow:0 0 12px rgba(255,156,165,.35)}
+#err .mu{color:#c6ccd6}
+.garland{opacity:.78}
+.garland:before{border-color:rgba(255,255,255,.3)}
+.garland i{box-shadow:0 0 10px 3px currentColor}
+#snow{opacity:.38}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.bar i{animation:none}}
+</style>
+
+
+<style id="roulette-and-layout">
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 154px;gap:22px;align-items:stretch}
+.question-area{min-width:0}
+.roulette{align-self:start;position:relative;text-align:center;padding:17px 12px 15px;border-radius:19px;border:1px solid rgba(255,154,163,.38);background:linear-gradient(155deg,rgba(232,64,80,.15),rgba(255,255,255,.055));box-shadow:inset 0 1px rgba(255,255,255,.09),0 12px 28px rgba(0,0,0,.13)}
+.roulette-label{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#ffb4ba;line-height:1.4}
+.roulette-number{display:grid;place-items:center;width:76px;height:76px;margin:12px auto 10px;border-radius:50%;font-size:42px;font-weight:900;line-height:1;color:#fff;background:linear-gradient(145deg,#8f1428 0%,#c92740 52%,#741020 100%);border:4px solid #fff;box-shadow:0 0 0 4px rgba(220,57,73,.28),inset 0 2px 5px rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.28);text-shadow:0 2px 3px #4b0711,-1px 0 #4b0711,1px 0 #4b0711;}
+.roulette p{font-size:12px;line-height:1.45;color:#d9dce4;margin:0 0 12px}
+.lever{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:10px 8px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:linear-gradient(120deg,#a92f40,#e85a68);color:white;font:inherit;font-size:11px;font-weight:900;letter-spacing:.8px;cursor:pointer;box-shadow:0 7px 17px rgba(150,25,42,.28);transition:transform .18s,filter .18s}
+.lever:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.lever:disabled{opacity:.65;cursor:wait}
+.lever-track{position:relative;width:28px;height:35px;border-radius:15px;background:rgba(60,10,20,.32);border:1px solid rgba(255,255,255,.3);display:block}
+.lever-handle{position:absolute;left:8px;top:3px;width:12px;height:12px;border-radius:50%;background:linear-gradient(145deg,#fff,#ffc8cc);box-shadow:0 2px 7px rgba(0,0,0,.35);transform-origin:6px 14px}
+.lever.spinning .lever-handle{animation:leverPull .48s ease-in-out 2 alternate}
+.roulette-caption{font-size:10px}
+.roulette-note{margin-top:10px;font-size:10px;color:#b9c1ce;line-height:1.35}
+@keyframes leverPull{from{transform:rotate(-35deg)}to{transform:rotate(48deg)}}
+@media(max-width:620px){.game-layout{grid-template-columns:1fr;gap:16px}.roulette{display:grid;grid-template-columns:auto 58px 1fr auto;gap:10px;align-items:center;text-align:left;padding:10px 12px}.roulette-label{font-size:9px}.roulette-number{width:52px;height:52px;font-size:29px;margin:0}.roulette p{font-size:11px;margin:0}.lever{width:auto;padding:7px}.lever-track{height:30px}.roulette-note{display:none}}
+</style>
+
+
+<style id="oit-tech-redesign">
+:root{--tx:#f3f7ff;--mu:#b8c7dc;--gold:#70ddff;--red:#a879ff;--bd:rgba(127,190,235,.22)}
+html{background:#07111f}
+body{min-height:100vh;padding:72px 18px 48px;align-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 14% 12%,rgba(36,117,185,.24),transparent 36%),radial-gradient(ellipse at 88% 78%,rgba(104,65,190,.22),transparent 38%),linear-gradient(145deg,#07111f,#101d32 55%,#090f1d);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(110px);opacity:.2}
+body:before{width:440px;height:440px;left:-250px;top:10%;background:#168bd0}
+body:after{width:480px;height:480px;right:-290px;bottom:-12%;background:#8155d8}
+#tech-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.w{max-width:900px;z-index:1}
+.card{position:relative;overflow:hidden;border-radius:28px;padding:clamp(25px,5vw,50px);background:linear-gradient(145deg,rgba(20,35,57,.91),rgba(10,20,36,.92));border:1px solid rgba(126,194,238,.25);backdrop-filter:blur(15px);box-shadow:0 32px 100px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08)}
+.card:before{height:2px;left:5%;right:5%;background:linear-gradient(90deg,transparent,#58d7ff,#a78bfa,transparent)}
+.tech-head{display:flex;align-items:center;gap:17px;margin:0 0 34px;padding:17px 20px;border:1px solid rgba(112,202,255,.24);border-radius:18px;background:linear-gradient(105deg,rgba(41,125,177,.18),rgba(107,83,183,.14));box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.13)}
+.tech-icon{width:56px;height:56px;display:grid;place-items:center;flex:none;border-radius:15px;background:linear-gradient(145deg,rgba(73,194,255,.22),rgba(117,104,255,.12));border:1px solid rgba(112,211,255,.3);font-size:35px;font-weight:800;color:#85e4ff;text-shadow:0 0 18px rgba(77,205,255,.6)}
+.tech-kicker{font-size:10px;letter-spacing:3px;font-weight:900;color:#83dfff}
+.tech-sub{font-size:15px;color:#d9e8f7;margin-top:6px;font-weight:650}
+.tech-sub span{color:#8e9fff;padding-left:7px;letter-spacing:2px}
+.chip-icon{margin-left:auto;color:#8ce4ff;font-size:32px;text-shadow:0 0 18px rgba(87,208,255,.5)}
+.eyebrow{width:max-content;max-width:100%;padding:9px 13px;border:1px solid rgba(112,202,255,.22);border-radius:99px;background:rgba(67,160,210,.09);color:#b9d8ed;letter-spacing:1.6px;font-size:10px;margin-bottom:22px}
+.live-dot{background:#53e6c1;box-shadow:0 0 13px #53e6c1}
+h1{max-width:760px;font-size:clamp(35px,6.2vw,59px);letter-spacing:-2px;line-height:1.05;margin:0 0 20px;color:#f4f8ff;text-wrap:balance}
+.accent{background:linear-gradient(100deg,#8de8ff,#b6a4ff 75%,#e0c3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#start>.mu:not(#cnt){max-width:700px;font-size:16px;line-height:1.8;color:#c1d0e2}
+.author-credit{display:flex;align-items:center;gap:13px;margin:28px 0 5px;padding:18px 17px;border:1px solid rgba(123,202,245,.24);border-radius:15px;background:linear-gradient(100deg,rgba(55,151,202,.13),rgba(124,101,203,.12));text-align:center;flex-wrap:wrap;justify-content:center}
+.author-label{width:100%;font-size:10px;letter-spacing:3px;font-weight:900;color:#80dfff}
+.author-credit strong{font-size:clamp(20px,3.8vw,30px);line-height:1.2;letter-spacing:-.6px;color:#fff;background:linear-gradient(90deg,#fff,#9ceaff 52%,#c6b5ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 24px rgba(104,197,255,.12)}
+.author-line{width:34px;height:1px;background:linear-gradient(90deg,transparent,#72dfff)}
+.author-line:last-child{transform:rotate(180deg)}
+#cnt{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:22px 0 20px;padding:12px 16px;border:1px solid rgba(112,202,255,.2);background:rgba(255,255,255,.04);border-radius:13px;color:#d8eaff;font-size:13px}
+#cnt:before{content:'⌘';color:#76ddff;font-size:17px}
+.b{background:linear-gradient(110deg,#277fc0,#6859c9 65%,#8c66d8);border:1px solid rgba(172,224,255,.3);border-radius:14px;box-shadow:0 12px 30px rgba(46,111,190,.28),inset 0 1px rgba(255,255,255,.18);color:#fff}
+.b:hover:not(:disabled){box-shadow:0 16px 38px rgba(60,124,206,.4)}
+#game .top span:first-child{color:#b8eaff;background:rgba(67,160,210,.12);border:1px solid rgba(112,202,255,.22)}
+#game .top span:last-child{color:#9df0d6}
+.bar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1)}
+.bar i{background:linear-gradient(90deg,#398ee0,#66dded,#9b83ee);animation:none}
+.q{color:#f3f8ff}
+.o{background:linear-gradient(120deg,rgba(95,150,198,.12),rgba(255,255,255,.035));border-color:rgba(142,194,230,.2);color:#f2f7ff}
+.o:before{background:#78ddff;box-shadow:0 0 10px rgba(120,221,255,.5)}
+.o:hover{border-color:#75dfff;background:rgba(67,169,221,.13)}
+#end .big{background:linear-gradient(180deg,#fff,#8de8ff 55%,#a895ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#end .mu:first-of-type{color:#9cddf5}
+.mistakes h2{color:#9ce8ff}
+.mistake-item{border-color:rgba(120,203,245,.24);background:rgba(255,255,255,.04)}
+.mistake-item .right-answer{color:#a7f0d1}
+.roulette{border-color:rgba(122,190,240,.3);background:linear-gradient(155deg,rgba(47,121,184,.16),rgba(255,255,255,.04))}
+.roulette-label{color:#9be5ff}
+.roulette-number{background:linear-gradient(145deg,#174d78,#286f9e 52%,#3b438f);border-color:#b9ecff;box-shadow:0 0 0 4px rgba(68,164,218,.22),0 8px 22px rgba(0,0,0,.28);font-size:42px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.roulette-number.result-pop{animation:resultPop .22s ease-out}
+@keyframes resultPop{0%{transform:scale(.82);opacity:.65}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.lever{background:linear-gradient(120deg,#286da8,#6756b8);border-color:rgba(173,220,255,.3)}
+@media(max-width:620px){body{padding:55px 12px 24px}.card{border-radius:23px;padding:24px 18px}.tech-head{gap:12px;padding:13px}.tech-icon{width:46px;height:46px;font-size:28px}.tech-kicker{font-size:9px;letter-spacing:1.8px}.tech-sub{font-size:12px}.chip-icon{font-size:25px}h1{font-size:clamp(34px,10vw,47px)}.author-credit{gap:9px;padding:16px 10px}.author-credit strong{font-size:clamp(19px,5vw,25px)}#o{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){#tech-bg{display:none}}
+</style>
+
+</head>
+<body>
+<canvas id="tech-bg" aria-hidden="true"></canvas>
+<div class="w">
+<div id="start" class="card">
+<div class="tech-head"><div class="tech-icon">⌘</div><div><div class="tech-kicker">ОИТ</div><div class="tech-sub">Информационные технологии <span>///</span> 100 вопросов</div></div><div class="chip-icon">▦</div></div>
+
+<h1>Тест по <span class="accent">ОИТ</span></h1>
+<p class="mu">Проверьте знания в 100 вопросах о компьютерном оборудовании, памяти, процессорах, накопителях, сетях, операционных системах и IT-безопасности.</p>
+<div class="author-credit"><span class="author-line"></span><span class="author-label">АВТОР И РАЗРАБОТЧИК</span><strong>Павлов Владимир Игоревич<br>Дегтярёв Андрей Александрович</strong><span class="author-line"></span></div>
+<label class="name-label" for="candidate-name">ФИО участника</label>
+<input id="candidate-name" class="name-input" type="text" autocomplete="name" maxlength="100" placeholder="Введите фамилию, имя и отчество" required>
+<label class="name-label" for="candidate-group">Группа</label>
+<input id="candidate-group" class="name-input" type="text" autocomplete="off" maxlength="60" placeholder="Введите название или номер группы" required>
+<p class="name-error" id="name-error" role="alert"></p>
+<p class="mu" id="saved-result" aria-live="polite"></p>
+<button class="b" id="go" disabled>Начать</button>
+</div>
+<div id="game" class="card hide">
+<div class="top"><span id="n"></span><span id="s"></span></div>
+<div class="bar"><i id="p"></i></div>
+<div class="game-layout">
+  <div class="question-area">
+    <p class="q" id="q"></p>
+    <div id="o"></div>
+    <button class="b hide" id="nx" type="button">Дальше →</button>
+  </div>
+  <aside class="roulette" aria-label="Рулетка случайного варианта">
+    <div class="roulette-label">НЕ ЗНАЕШЬ ОТВЕТ?</div>
+    <div class="roulette-number" id="roulette-number" aria-live="polite">?</div>
+    <p>Прокрути рулетку — она выберет случайный номер ответа.</p>
+    <button class="lever" id="spin" type="button" aria-label="Прокрутить рулетку">
+      <span class="lever-track"><span class="lever-handle" id="lever-handle"></span></span>
+      <span class="lever-caption">КРУТИТЬ</span>
+    </button>
+    <div class="roulette-note">Случайный выбор от 1 до 4</div>
+  </aside>
+</div>
+</div>
+<div id="end" class="card hide" style="text-align:center">
+<div class="result-spark">✦ ✧ ✦</div><div class="mu">РЕЗУЛЬТАТ ТЕСТИРОВАНИЯ</div>
+<div class="big" id="r"></div>
+<p class="mu" id="candidate-info" style="font-size:16px;font-weight:700;color:#e8d39e"></p>
+<p class="mu" id="elapsed" style="font-size:18px;font-weight:700;color:#9be5ff"></p>
+<p id="m" class="mu"></p>
+<section id="mistakes" class="mistakes" aria-live="polite"></section>
+<button class="b certificate-btn" id="download-certificate" type="button">Скачать сертификат PNG</button>
+
+</div>
+<div id="err" class="card hide" style="text-align:center">
+<h1>Что-то пошло не так</h1>
+<p class="mu">Страница не смогла загрузить вопросы или произошёл сбой. Ничего страшного, попробуй ещё раз.</p>
+
+</div>
+<noscript><div class="card">Для работы теста нужен включённый JavaScript.</div></noscript>
+</div>
+
+<script>
+(function () {
+  document.addEventListener("copy", function (event) {
+    event.preventDefault();
+  });
+  document.addEventListener("cut", function (event) {
+    event.preventDefault();
+  });
+  document.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+  });
+  document.addEventListener("dragstart", function (event) {
+    event.preventDefault();
+  });
+})();
+</script>
+<script type="application/json" id="embedded">{"title":"Тест по ОИТ","questions":[{"id":1,"q":"Что такое персональный компьютер (ПК)?","options":["Только портативное устройство без внешних компонентов","Любое устройство, подключённое к интернету","Компьютер для индивидуального использования","Большой вычислительный комплекс для сотен пользователей"],"answer":2},{"id":2,"q":"Что такое бит и байт?","options":["Бит измеряет скорость, байт — напряжение","Это два названия одной и той же единицы","Бит — единица информации; байт — 8 бит","Бит — 8 байт, байт — 1 бит"],"answer":2},{"id":3,"q":"Перечислите основные единицы измерения информации.","options":["Вольт, ампер, ватт, ом","Пиксель, люмен, дюйм","Бит, байт, КБ, МБ, ГБ, ТБ","Герц, мегагерц, гигагерц"],"answer":2},{"id":4,"q":"Что такое разрядность процессора?","options":["Количество вентиляторов в системе","Число физических ядер","Ширина данных, обрабатываемых процессором","Максимальная частота процессора"],"answer":2},{"id":5,"q":"Назовите основные компоненты современного ПК.","options":["Роутер, принтер, сканер и модем","BIOS, браузер, текстовый редактор и антивирус","Плата, CPU, ОЗУ, накопитель, БП и периферия","Только процессор и монитор"],"answer":2},{"id":6,"q":"Что такое шина в компьютере?","options":["Разъём исключительно для питания вентилятора","Система охлаждения процессора","Канал обмена данными и сигналами между узлами","Программа для управления файлами"],"answer":2},{"id":7,"q":"Что такое BIOS и UEFI?","options":["Протоколы передачи файлов","Разновидности файловых систем","Микропрограммы запуска и настройки оборудования","Типы оперативной памяти"],"answer":2},{"id":8,"q":"Что такое POST?","options":["Проверка скорости интернет-соединения","Установка драйверов после входа в ОС","Самопроверка компонентов при включении ПК","Тестирование производительности видеокарты в игре"],"answer":2},{"id":9,"q":"Что такое архитектура фон Неймана?","options":["Система без центрального процессора","Способ охлаждения электронных компонентов","Команды и данные хранятся в общей памяти","Архитектура с отдельным компьютером для каждой программы"],"answer":2},{"id":10,"q":"Что такое «открытая архитектура» ПК?","options":["Компьютер, корпус которого всегда открыт","Компьютер, работающий только с открытым ПО","Расширение ПК стандартными сменными компонентами","Система, в которой запрещено менять комплектующие"],"answer":2},{"id":11,"q":"Что такое оперативная память (RAM)?","options":["Постоянное хранилище файлов даже без питания","Контроллер сетевого подключения","Быстрая временная память, очищаемая без питания","Микросхема для обработки графики"],"answer":2},{"id":12,"q":"Чем DRAM отличается от SRAM?","options":["SRAM используется только на SSD","DRAM быстрее SRAM и всегда дороже","DRAM требует обновления; SRAM быстрее и дороже","DRAM не требует обновления, а SRAM требует"],"answer":2},{"id":13,"q":"Что такое DDR?","options":["Технология сжатия файлов","Стандарт питания материнской платы","Память, передающая данные по двум фронтам такта","Интерфейс подключения видеокарты"],"answer":2},{"id":14,"q":"Что такое тайминги памяти?","options":["Общий объём памяти в гигабайтах","Напряжение блока питания","Задержки при обращении к памяти","Количество модулей памяти в компьютере"],"answer":2},{"id":15,"q":"Что такое двухканальный режим памяти?","options":["Использование двух SSD в RAID","Удвоение объёма каждого установленного модуля","Два канала ОЗУ работают параллельно","Работа двух процессоров одновременно"],"answer":2},{"id":16,"q":"Что такое DIMM и SO-DIMM?","options":["Стандарты кабелей SATA","Форматы видеопамяти","DIMM — для ПК, SO-DIMM — для ноутбуков","Типы разъёмов для процессоров"],"answer":2},{"id":17,"q":"Что такое файл подкачки?","options":["Архив с резервной копией BIOS","Раздел диска только для личных документов","Файл на диске для виртуальной памяти ОС","Файл установки драйвера памяти"],"answer":2},{"id":18,"q":"Сколько памяти нужно современному ПК?","options":["Для базовой системы достаточно 2 ГБ, даже при нескольких активных приложениях","Для любой конфигурации требуется ровно 64 ГБ, независимо от сценария использования","Зависит от задач: обычно 8–32 ГБ и более","Объём ОЗУ почти не влияет на работу приложений при быстром системном накопителе"],"answer":2},{"id":19,"q":"Что такое CPU?","options":["Графический адаптер","Контроллер накопителей","Центральный процессор, выполняющий команды","Модуль беспроводной связи"],"answer":2},{"id":20,"q":"Что такое тактовая частота процессора?","options":["Объём кэш-памяти","Скорость вращения вентилятора","Количество тактов в секунду (Гц)","Количество ядер в процессоре"],"answer":2},{"id":21,"q":"Что такое ядро и поток процессора?","options":["Ядро — разъём на плате, поток — кабель питания","Это два названия тактовой частоты","Ядро выполняет вычисления; поток — последовательность команд","Ядро — объём ОЗУ, поток — скорость сети"],"answer":2},{"id":22,"q":"Что такое кэш процессора?","options":["Большой архив на SSD","Система резервного копирования","Быстрая память CPU для частых данных и команд","Раздел оперативной памяти для видео"],"answer":2},{"id":23,"q":"Что такое TDP процессора?","options":["Точная максимальная температура кристалла","Количество транзисторов","Расчётный показатель тепловыделения CPU","Гарантированная частота всех ядер"],"answer":2},{"id":24,"q":"Что такое сокет процессора?","options":["Программа для обновления микрокода","Интерфейс подключения монитора","Разъём платы для установки процессора","Тип разъёма для оперативной памяти"],"answer":2},{"id":25,"q":"Что такое техпроцесс?","options":["Количество разъёмов USB","Скорость передачи данных по сети","Размер технологических норм производства чипов","Частота обновления экрана"],"answer":2},{"id":26,"q":"Что такое закон Мура?","options":["Закон сохранения энергии в компьютере","Стандарт совместимости процессоров","Число транзисторов примерно удваивается со временем","Правило удвоения тактовой частоты каждый год"],"answer":2},{"id":27,"q":"Что такое Turbo Boost и Precision Boost?","options":["Способы увеличить объём кэш-памяти","Режимы уменьшения разрешения экрана","Автоматически повышают частоту CPU при наличии запаса","Технологии отключения всех энергоэффективных ядер"],"answer":2},{"id":28,"q":"Что такое NPU?","options":["Сетевой порт для подключения маршрутизатора","Контроллер питания процессора","Блок ускорения вычислений ИИ","Устройство для хранения резервных копий"],"answer":2},{"id":29,"q":"Что такое чипсет?","options":["Тип корпуса компьютера","Программа для разгона видеокарты","Набор контроллеров и интерфейсов материнской платы","Микросхема исключительно для вывода звука"],"answer":2},{"id":30,"q":"Что такое северный и южный мосты?","options":["Два разъёма для установки процессоров","Названия сетевых протоколов","Северный мост — CPU и память; южный — периферия","Два режима охлаждения материнской платы"],"answer":2},{"id":31,"q":"Что такое PCH?","options":["Разъём для подключения питания","Стандарт корпуса системного блока","Чипсет-контроллер платформы Intel","Контроллер оперативной памяти видеокарты"],"answer":2},{"id":32,"q":"Что такое форм-фактор материнской платы?","options":["Количество ядер процессора","Тип поддерживаемой файловой системы","Стандарт размеров и расположения компонентов платы","Версия BIOS"],"answer":2},{"id":33,"q":"Что такое PCIe?","options":["Тип оперативной памяти","Формат аудиофайлов","Высокоскоростной интерфейс подключения устройств","Протокол шифрования дисков"],"answer":2},{"id":34,"q":"Что такое VRM?","options":["Контроллер USB","Тип видеопамяти","Модуль питания и стабилизации напряжения","Система охлаждения корпуса"],"answer":2},{"id":35,"q":"Что такое разгон (overclocking)?","options":["Уменьшение объёма оперативной памяти","Замена BIOS на операционную систему","Работа компонента выше штатной частоты","Отключение турборежима"],"answer":2},{"id":36,"q":"Что такое CMOS?","options":["Тип твердотельного накопителя","Программа диагностики Windows","Технология изготовления чипов; также память настроек BIOS","Стандарт подключения монитора"],"answer":2},{"id":37,"q":"Чем SSD отличается от HDD?","options":["SSD всегда подключается только через USB","HDD не может хранить операционную систему","SSD — флеш-память; HDD — магнитные диски","SSD использует оптические диски"],"answer":2},{"id":38,"q":"Что такое NVMe?","options":["Файловая система для HDD","Стандарт беспроводной сети","Протокол быстрых SSD через PCIe","Тип разъёма питания видеокарты"],"answer":2},{"id":39,"q":"Что такое S.M.A.R.T.?","options":["Система управления RAID-массивом","Протокол передачи видео","Мониторинг состояния и ошибок накопителя","Метод шифрования дисков"],"answer":2},{"id":40,"q":"Что такое RAID?","options":["Формат сжатия данных","Программа дефрагментации","Объединение дисков ради скорости или надёжности","Режим энергосбережения накопителя"],"answer":2},{"id":41,"q":"Чем RAID 0 отличается от RAID 1?","options":["Оба режима всегда обеспечивают одинаковую защиту","RAID 0 требует пять дисков, RAID 1 — минимум четыре","RAID 0 ускоряет; RAID 1 зеркалирует данные","RAID 0 зеркалирует, RAID 1 шифрует"],"answer":2},{"id":42,"q":"Что такое RAID 5?","options":["Зеркалирование двух дисков без чётности","Объединение дисков только для увеличения объёма без защиты","Чередование данных с распределённой чётностью","Двойное зеркалирование всех данных"],"answer":2},{"id":43,"q":"Что такое RAID 10?","options":["Массив с одной распределённой чётностью","Один диск с резервной копией в облаке","Сочетание зеркалирования и чередования дисков","Режим, при котором все диски работают независимо"],"answer":2},{"id":44,"q":"Что такое rebuild массива?","options":["Удаление всех разделов массива","Обновление прошивки контроллера","Восстановление RAID после сбоя или замены диска","Проверка скорости чтения дисков"],"answer":2},{"id":45,"q":"Что такое NAS?","options":["Тип видеокарты","Программа для монтажа видео","Сетевое хранилище для нескольких устройств","Кабель для подключения монитора"],"answer":2},{"id":46,"q":"Что такое правило резервного копирования 3-2-1?","options":["Три диска в RAID 5 и один контроллер","Копирование раз в три месяца на два диска","3 копии, 2 типа носителей, 1 — отдельно","Три пароля, два пользователя, одна сеть"],"answer":2},{"id":47,"q":"Что такое GPU?","options":["Контроллер клавиатуры","Устройство хранения файлов","Процессор для графики и параллельных вычислений","Процессор для сетевой маршрутизации"],"answer":2},{"id":48,"q":"Что такое VRAM?","options":["Кэш центрального процессора","Постоянная память BIOS","Память GPU для текстур и кадров","Оперативная память компьютера общего назначения"],"answer":2},{"id":49,"q":"Чем TN, IPS и VA матрицы отличаются?","options":["Это стандарты разрешения экрана","Они отличаются только размером диагонали","Типы ЖК-панелей с разными характеристиками изображения","Это типы разъёмов монитора"],"answer":2},{"id":50,"q":"Что такое частота обновления монитора?","options":["Яркость экрана в нитах","Количество пикселей по горизонтали","Обновления экрана в секунду (Гц)","Количество цветов, отображаемых пикселем"],"answer":2},{"id":51,"q":"Что такое частота дискретизации звука?","options":["Громкость звука в децибелах","Разрядность процессора","Измерения сигнала в секунду при оцифровке","Количество каналов аудио"],"answer":2},{"id":52,"q":"Чем лазерный принтер отличается от струйного?","options":["Оба используют только термобумагу","Струйный всегда быстрее при печати больших тиражей","Лазерный печатает тонером; струйный — чернилами","Лазерный печатает жидкими чернилами, струйный — тонером"],"answer":2},{"id":53,"q":"Что такое iGPU?","options":["Отдельная видеокарта в PCIe","Тип видеопамяти","Графический процессор внутри CPU или SoC","Программа для обработки изображений"],"answer":2},{"id":54,"q":"Что такое HDMI и DisplayPort?","options":["Протоколы локальной сети","Стандарты подключения накопителей","Интерфейсы передачи видео и аудио","Типы оперативной памяти"],"answer":2},{"id":55,"q":"Что такое bottleneck (узкое место)?","options":["Ситуация, когда компьютер не подключён к интернету","Недостаток свободного места на рабочем столе","Узел, ограничивающий общую производительность","Любая неисправность блока питания"],"answer":2},{"id":56,"q":"Зачем нужна термопаста?","options":["Чтобы увеличить напряжение процессора","Чтобы закрепить кулер вместо креплений","Заполняет зазоры между чипом и радиатором","Чтобы изолировать процессор от радиатора"],"answer":2},{"id":57,"q":"Что такое троттлинг?","options":["Очистка оперативной памяти","Перезапуск драйвера видеокарты","Снижение частоты для защиты от перегрева или перегрузки","Увеличение частоты при низкой нагрузке"],"answer":2},{"id":58,"q":"Что такое beep-коды BIOS?","options":["Звуки уведомлений операционной системы","Коды ошибок веб-браузера","Звуковые коды ошибок при запуске ПК","Сигналы сетевого маршрутизатора"],"answer":2},{"id":59,"q":"Что такое Debug LED?","options":["Подсветка корпуса компьютера","Индикатор уровня заряда мыши","Индикаторы платы для диагностики загрузки","Индикатор активности накопителя"],"answer":2},{"id":60,"q":"Что такое Event Viewer?","options":["Диспетчер задач Linux","Редактор реестра","Просмотр системных журналов Windows","Средство просмотра фотографий"],"answer":2},{"id":61,"q":"Что такое BSOD?","options":["Синий экран входа в BIOS","Режим безопасной печати","Критическая ошибка Windows с остановкой системы","Ошибка подключения к Wi-Fi"],"answer":2},{"id":62,"q":"Что такое метод CompTIA A+ для диагностики?","options":["Сразу заменить все компоненты","Переустановить ОС при любой ошибке","Найти, проверить и устранить причину; задокументировать","Проверять только программное обеспечение"],"answer":2},{"id":63,"q":"Как часто нужно чистить ПК от пыли?","options":["Строго каждый день","Только после поломки","Обычно раз в 6–12 месяцев, чаще при загрязнении","Никогда, пыль не влияет на охлаждение"],"answer":2},{"id":64,"q":"Как часто менять термопасту?","options":["Обязательно каждую неделю","Всегда раз в месяц","По состоянию, температурам и рекомендациям производителя","Никогда, она не стареет"],"answer":2},{"id":65,"q":"Что такое LAN и WAN?","options":["LAN — интернет, WAN — Bluetooth","Это два вида операционных систем","LAN — локальная сеть; WAN — глобальная","LAN — беспроводная сеть, WAN — только проводная"],"answer":2},{"id":66,"q":"Что такое IP-адрес?","options":["Пароль пользователя в сети","Имя Wi-Fi сети","Адрес устройства для обмена данными по IP","Физический серийный номер сетевой карты"],"answer":2},{"id":67,"q":"Что такое DHCP?","options":["Протокол шифрования веб-сайтов","Служба преобразования доменных имён","Автоматическая выдача IP-адресов и сетевых настроек","Протокол передачи электронной почты"],"answer":2},{"id":68,"q":"Что такое DNS?","options":["Протокол удалённого рабочего стола","Служба назначения IP-адресов","Преобразование доменных имён в IP-адреса","Система синхронизации времени"],"answer":2},{"id":69,"q":"Что такое VLAN?","options":["Протокол маршрутизации между интернет-провайдерами","Система резервного копирования","Изолированный сегмент локальной сети","Физический тип сетевого кабеля"],"answer":2},{"id":70,"q":"Чем коммутатор отличается от маршрутизатора?","options":["Маршрутизатор работает только с MAC-адресами","Это одинаковые устройства с разными названиями","Коммутатор работает с MAC; роутер — с IP","Коммутатор соединяет только Wi-Fi устройства"],"answer":2},{"id":71,"q":"Что такое Wi-Fi 6?","options":["Коммерческое название Bluetooth 5","Стандарт мобильной связи 5G","Поколение Wi-Fi на основе стандарта 802.11ax","Тип оптоволоконного кабеля"],"answer":2},{"id":72,"q":"Что такое Active Directory?","options":["Антивирусная программа Microsoft","Средство резервного копирования рабочих станций","Служба Microsoft для управления доменом и пользователями","Служба хранения файлов в облаке"],"answer":2},{"id":73,"q":"Что такое GPO?","options":["Протокол динамической маршрутизации","Формат образа диска","Объект групповых политик Windows","Графический порт вывода видео"],"answer":2},{"id":74,"q":"Что такое NGFW?","options":["Обычный сетевой коммутатор без фильтрации","Устройство только для усиления Wi-Fi","Межсетевой экран с анализом приложений и защитой","Система охлаждения серверной стойки"],"answer":2},{"id":75,"q":"Что такое VoIP?","options":["Виртуальная память операционной системы","Протокол управления видеокартой","Голосовые звонки через IP-сети","Передача файлов по оптоволокну"],"answer":2},{"id":76,"q":"Что такое TCO?","options":["Время отклика сервера","Объём трафика за месяц","Все затраты на покупку и эксплуатацию системы","Стоимость покупки оборудования без дальнейших затрат"],"answer":2},{"id":77,"q":"Что такое операционная система (ОС)?","options":["Только графический интерфейс пользователя","Набор офисных программ","ПО для управления ресурсами и запуска приложений","Устройство для хранения данных"],"answer":2},{"id":78,"q":"Что такое Linux?","options":["Название файловой системы Windows","Язык программирования для веб-страниц","Семейство ОС на базе ядра Linux","Коммерческий офисный пакет"],"answer":2},{"id":79,"q":"Что такое дистрибутив Linux?","options":["Графическая оболочка рабочего стола","Тип процессорного сокета","Сборка Linux с программами и менеджером пакетов","Только исходный код ядра без дополнительных компонентов"],"answer":2},{"id":80,"q":"Что такое виртуализация?","options":["Физическое увеличение объёма памяти","Подключение нескольких мониторов","Создание виртуальных машин на физическом оборудовании","Шифрование всех файлов на диске"],"answer":2},{"id":81,"q":"Что такое гипервизор?","options":["Антивирус для серверов","Загрузчик операционной системы","ПО для создания и управления виртуальными машинами","Система управления сетевыми кабелями"],"answer":2},{"id":82,"q":"Что такое VM?","options":["Модуль видеопамяти","Служба виртуальной почты","Виртуальный компьютер со своей ОС","Виртуальный монитор"],"answer":2},{"id":83,"q":"Что такое SoC?","options":["Отдельная видеокарта с собственным охлаждением","Тип серверного корпуса","Система на кристалле с CPU и другими блоками","Протокол передачи данных по USB"],"answer":2},{"id":84,"q":"Что такое SBC?","options":["Серверный блок питания","Стандарт подключения батареи","Компьютер на одной плате","Сетевой коммутатор для малого офиса"],"answer":2},{"id":85,"q":"Что такое GPIO?","options":["Интерфейс подключения SATA-дисков","Формат графического файла","Универсальные линии цифрового ввода-вывода","Протокол передачи веб-страниц"],"answer":2},{"id":86,"q":"Чем Android отличается от iOS?","options":["Обе системы доступны только на компьютерах","iOS полностью открыта, а Android полностью закрыта","Android — для разных устройств; iOS — для Apple","Android разработана Apple, iOS — Google"],"answer":2},{"id":87,"q":"Что такое root-права и джейлбрейк?","options":["Методы резервного копирования телефона","Типы SIM-карт","Расширенные права доступа и снятие ограничений ОС","Способы увеличить тактовую частоту смартфона"],"answer":2},{"id":88,"q":"Что такое RTOS?","options":["ОС исключительно для настольных компьютеров","ОС для потокового видео","ОС с предсказуемым выполнением задач по срокам","ОС, ориентированная на максимальное число приложений"],"answer":2},{"id":89,"q":"Что такое хэширование?","options":["Обратимое шифрование с секретным ключом","Сжатие файла без изменения формата","Преобразование данных в хэш фиксированной длины","Копирование данных на другой диск"],"answer":2},{"id":90,"q":"Что такое КЭП?","options":["Код экстренного подтверждения","Ключевой Ethernet-протокол","Подпись на основе квалифицированного сертификата","Копия электронной почты"],"answer":2},{"id":91,"q":"Что такое 152-ФЗ?","options":["Закон о защите авторских прав на ПО","Закон о лицензировании телекоммуникаций","Закон РФ «О персональных данных»","Закон о государственных закупках"],"answer":2},{"id":92,"q":"Что такое NDA?","options":["Лицензия на использование программного обеспечения","Документ о передаче прав собственности","Соглашение о неразглашении информации","Соглашение об уровне доступности сервера"],"answer":2},{"id":93,"q":"Что такое метаданные?","options":["Только резервные копии файлов","Любая информация, зашифрованная паролем","Данные, описывающие другие данные","Данные, которые невозможно прочитать"],"answer":2},{"id":94,"q":"Что такое блокчейн?","options":["Централизованная таблица на одном компьютере","Протокол беспроводной передачи данных","Распределённая цепочка связанных криптографией блоков","Способ сжатия видео"],"answer":2},{"id":95,"q":"Что такое IoT?","options":["Инструменты разработки игр","Тип облачного хранилища","Сеть физических устройств, обменивающихся данными","Стандарт передачи аудио"],"answer":2},{"id":96,"q":"Что такое Edge Computing?","options":["Вычисления исключительно в крупных удалённых ЦОД","Выполнение задач только на центральном сервере организации","Обработка данных рядом с их источником","Хранение архивов на ленточных накопителях"],"answer":2},{"id":97,"q":"Что такое Zero Trust?","options":["Модель исключает многофакторную аутентификацию и повторную проверку сетевых запросов","Для всех сетевых ресурсов используется единая учётная запись с общим паролем","Каждый доступ проверяется независимо","Внутренним узлам сети предоставляется доступ без дополнительной проверки пользователя"],"answer":2},{"id":98,"q":"Что такое T-shaped специалист?","options":["Руководитель без технических знаний","Специалист, работающий только с таблицами","Широкие знания и глубокая экспертиза в одной области","Специалист, который знает только одну узкую задачу"],"answer":2},{"id":99,"q":"Что такое SLA?","options":["Список лицензий приложения","Схема локальной сети","Соглашение об уровне и качестве сервиса","Алгоритм шифрования сетевого трафика"],"answer":2},{"id":100,"q":"Что такое DevOps?","options":["Отдельный язык программирования","Метод ручного тестирования без автоматизации","Практики совместной разработки и эксплуатации ПО","Система управления базами данных"],"answer":2}]}</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function randomIndex(max) {
+    // Используем криптографический генератор браузера, если он доступен.
+    if (window.crypto && window.crypto.getRandomValues) {
+      var limit = Math.floor(0x100000000 / max) * max;
+      var n;
+      do { var a = new Uint32Array(1); window.crypto.getRandomValues(a); n = a[0]; } while (n >= limit);
+      return n % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randomIndex(i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Равномерно распределяем правильные позиции без повторов подряд.
+  // Для 100 вопросов каждый номер встретится ровно 25 раз.
+  function makeAnswerSlots(count) {
+    var slots = [], totals = [0, 0, 0, 0];
+    for (var n = 0; n < count; n++) totals[n % 4]++;
+    var previous = -1;
+    while (slots.length < count) {
+      var available = [0, 1, 2, 3].filter(function (v) {
+        return totals[v] > 0 && v !== previous;
+      });
+      available = shuffle(available);
+      // Выбираем случайно среди оставшихся позиций с учётом их количества.
+      var pool = [];
+      available.forEach(function (v) {
+        for (var k = 0; k < totals[v]; k++) pool.push(v);
+      });
+      var chosen = pool[randomIndex(pool.length)];
+      slots.push(chosen);
+      totals[chosen]--;
+      previous = chosen;
+    }
+    return slots;
+  }
+
+  // Проверка данных: битые или неполные вопросы просто пропускаются
+  function validate(raw) {
+    if (!raw || !Array.isArray(raw.questions)) return [];
+    return raw.questions.filter(function (x) {
+      return x && typeof x.q === "string" && x.q.trim() &&
+        Array.isArray(x.options) && x.options.length === 4 &&
+        x.options.every(function (o) { return typeof o === "string" && o.trim(); }) &&
+        new Set(x.options).size === 4 &&
+        Number.isInteger(x.answer) && x.answer >= 0 && x.answer < 4;
+    });
+  }
+
+  // Сначала questions.json, если не получилось (например, файл открыт без сервера) — копия внутри index.html
+  async function load() {
+    try {
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        var r = await fetch("questions.json", { cache: "no-store" });
+        if (r.ok) { var q = validate(await r.json()); if (q.length) return q; }
+      }
+    } catch (e) {}
+    try {
+      var q2 = validate(JSON.parse($("embedded").textContent));
+      if (q2.length) return q2;
+    } catch (e) {}
+    return [];
+  }
+
+  var ALL = [], Q = [], i = 0, sc = 0, opts = [], wrongAnswers = [], state = "loading", testStartedAt = 0, candidateName = "", candidateGroup = "";
+
+  var resultCookieName = "oit_test_last_result";
+
+  function saveResultCookie(result) {
+    var value = encodeURIComponent(JSON.stringify(result));
+    // Результат содержит только краткую сводку и помещается в лимит размера cookie.
+    document.cookie = resultCookieName + "=" + value + "; Max-Age=31536000; Path=/; SameSite=Lax";
+    // Резервный вариант для локальных HTML-файлов и браузеров, блокирующих cookies.
+    try { localStorage.setItem(resultCookieName, JSON.stringify(result)); } catch (e) {}
+  }
+
+  function readSavedResult() {
+    try {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + resultCookieName + "=([^;]*)"));
+      if (match) return JSON.parse(decodeURIComponent(match[1]));
+    } catch (e) {}
+    try {
+      var fallback = localStorage.getItem(resultCookieName);
+      if (fallback) return JSON.parse(fallback);
+    } catch (e) {}
+    return null;
+  }
+
+  function restoreSavedResult() {
+    var saved = readSavedResult();
+    if (!saved) return;
+    if (saved.name) $("candidate-name").value = saved.name;
+    if (saved.group) $("candidate-group").value = saved.group;
+    if ($("saved-result")) {
+      $("saved-result").textContent = "Последний результат сохранён: " + saved.name + " · группа " + saved.group +
+        " · оценка " + saved.grade + " · " + saved.score + "/" + saved.total + " (" + saved.percent + "%) · " + saved.date + ".";
+    }
+  }
+
+  function view(name) {
+    ["start", "game", "end", "err"].forEach(function (x) {
+      $(x).classList.toggle("hide", x !== name);
+    });
+  }
+
+  var leaveLockKey = "itTestLeaveLock_v1";
+
+  function clearLeaveLock() {
+    try { sessionStorage.removeItem(leaveLockKey); } catch (e) {}
+  }
+
+  function start() {
+    var nameField = $("candidate-name");
+    var groupField = $("candidate-group");
+    candidateName = nameField ? nameField.value.trim().replace(/\s+/g, " ") : "";
+    candidateGroup = groupField ? groupField.value.trim().replace(/\s+/g, " ") : "";
+    if (!candidateName || !candidateGroup) {
+      if ($("name-error")) $("name-error").textContent = "Заполните ФИО и группу, чтобы начать тест.";
+      if (!candidateName && nameField) nameField.focus();
+      else if (groupField) groupField.focus();
+      return;
+    }
+    if ($("name-error")) $("name-error").textContent = "";
+    clearLeaveLock();
+    if (!ALL.length) { location.reload(); return; }
+    Q = shuffle(ALL); i = 0; sc = 0; wrongAnswers = [];
+    testStartedAt = Date.now(); // Отсчёт начинается только после нажатия «Начать»
+    view("game"); show();
+  }
+
+  function show() {
+    var d = Q[i];
+    state = "question";
+    var gm = $("game"); gm.classList.remove("fx"); void gm.offsetWidth; gm.classList.add("fx");
+    $("n").textContent = "Вопрос " + (i + 1) + " из " + Q.length;
+    $("s").textContent = "";
+    $("roulette-number").textContent = "?";
+    spinCount = 0; // Счётчик прокруток сбрасывается для каждого нового вопроса
+    $("spin").disabled = false;
+    $("spin").classList.remove("spinning");
+    $("p").style.width = (i / Q.length * 100) + "%";
+    $("q").textContent = d.q;
+    $("nx").classList.add("hide");
+    $("nx").textContent = i === Q.length - 1 ? "Результат" : "Дальше →";
+    // Каждый раз независимо перемешиваем все четыре варианта вместе
+    // с отметкой правильности. Нет фиксированного распределения позиций.
+    opts = shuffle(d.options.map(function (t, k) {
+      return { t: t, ok: k === d.answer };
+    }));
+    var correctPosition = opts.findIndex(function (op) { return op.ok; }) + 1;
+    var box = $("o");
+    box.textContent = "";
+    opts.forEach(function (op, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "o";
+      // Невидимая метка правильного варианта: data-answer-marker="key"
+      if (op.ok) b.setAttribute("data-answer-marker", "key");
+      b.textContent = (k + 1) + ". " + op.t;
+      b.addEventListener("click", function () { pick(k); });
+      box.appendChild(b);
+    });
+  }
+
+  function pick(k) {
+    if (state !== "question" || !opts[k]) return; // повторный клик и «нажатие мимо» игнорируются
+    state = "answered";
+    if (opts[k].ok) {
+      sc++;
+    } else {
+      var correct = opts.find(function (op) { return op.ok; });
+      wrongAnswers.push({ question: Q[i].q, chosen: opts[k].t, correct: correct ? correct.t : "" });
+    }
+    next(); // сразу следующий вопрос, правильный ответ не показываем
+  }
+
+  function next() {
+    if (state !== "answered") return; // нельзя пропустить вопрос без ответа
+    i++;
+    if (i >= Q.length) return fin();
+    show();
+  }
+
+  function fin() {
+    clearLeaveLock();
+    state = "done";
+    var elapsedSeconds = Math.max(0, Math.floor((Date.now() - testStartedAt) / 1000));
+    $("candidate-info").textContent = "Участник: " + candidateName + " · Группа: " + candidateGroup;
+    var elapsedMinutes = Math.floor(elapsedSeconds / 60);
+    var elapsedRemainder = elapsedSeconds % 60;
+    $("elapsed").textContent = "Время прохождения: " + (elapsedMinutes ? elapsedMinutes + " мин " : "") + elapsedRemainder + " сек";
+    view("end");
+    var pct = Math.round(sc / Q.length * 100);
+    var g = pct > 90 ? 5 : pct >= 75 ? 4 : pct >= 51 ? 3 : 2;
+    $("r").textContent = g;
+    saveResultCookie({
+      name: candidateName,
+      group: candidateGroup,
+      score: sc,
+      total: Q.length,
+      percent: pct,
+      grade: g,
+      elapsedSeconds: elapsedSeconds,
+      date: new Date().toLocaleDateString("ru-RU")
+    });
+    $("m").textContent = "Правильных ответов: " + sc + " из " + Q.length + " (" + pct + "%). " +
+      (g === 5 ? "Отличный результат! Вы отлично разбираетесь в IT." :
+       g === 4 ? "Хорошая работа! Большая часть тем усвоена." :
+       g === 3 ? "Неплохая база. Некоторые темы стоит повторить." :
+       "Есть темы, которые стоит дополнительно изучить. Подробности ошибок приведены ниже.");
+    var mistakes = $("mistakes");
+    mistakes.textContent = "";
+    mistakes.classList.add("show");
+    if (!wrongAnswers.length) {
+      var perfect = document.createElement("p");
+      perfect.className = "mistakes-empty";
+      perfect.textContent = "Ошибок нет — вы ответили правильно на все вопросы!";
+      mistakes.appendChild(perfect);
+    } else {
+      var heading = document.createElement("h2");
+      heading.textContent = "Разбор ошибок · " + wrongAnswers.length;
+      mistakes.appendChild(heading);
+      wrongAnswers.forEach(function (item, index) {
+        var card = document.createElement("article");
+        card.className = "mistake-item";
+        var title = document.createElement("h3");
+        title.textContent = (index + 1) + ". " + item.question;
+        var chosen = document.createElement("p");
+        chosen.className = "your-answer";
+        chosen.textContent = "Ваш ответ: " + item.chosen;
+        var correct = document.createElement("p");
+        correct.className = "right-answer";
+        correct.textContent = "Правильный ответ: " + item.correct;
+        card.appendChild(title);
+        card.appendChild(chosen);
+        card.appendChild(correct);
+        mistakes.appendChild(card);
+      });
+    }
+  }
+
+
+  function downloadCertificate() {
+    var pct = Math.round(sc / Q.length * 100);
+    var grade = pct > 90 ? 5 : pct >= 75 ? 4 : pct >= 51 ? 3 : 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = 1600;
+    canvas.height = 1100;
+    var ctx = canvas.getContext("2d");
+    var bg = ctx.createLinearGradient(0, 0, 1600, 1100);
+    bg.addColorStop(0, "#0b1c35");
+    bg.addColorStop(.55, "#142747");
+    bg.addColorStop(1, "#251d4c");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Decorative frame and subtle corner ornaments.
+    ctx.strokeStyle = "#83dff5";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(42, 42, 1516, 1016);
+    ctx.strokeStyle = "rgba(169,190,255,.55)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(62, 62, 1476, 976);
+
+    function centered(text, y, font, color) {
+      ctx.font = font;
+      ctx.textAlign = "center";
+      ctx.fillStyle = color;
+      ctx.fillText(text, 800, y);
+    }
+    centered("ОФИЦИАЛЬНЫЙ СЕРТИФИКАТ", 190, "700 30px Georgia", "#9be5ff");
+    centered("ПОДТВЕРЖДЕНИЕ ПРОХОЖДЕНИЯ ТЕСТА ПО ОИТ", 255, "600 26px Arial", "#c5d6ef");
+    centered("Настоящий сертификат выдан участнику:", 365, "28px Arial", "#d9e6f7");
+
+    var name = candidateName || "Участник";
+    ctx.font = "bold 54px Arial";
+    while (ctx.measureText(name).width > 1300 && ctx.font.match(/(\\d+)px/)) {
+      var fs = parseInt(ctx.font.match(/(\\d+)px/)[1], 10) - 2;
+      ctx.font = "bold " + fs + "px Arial";
+    }
+    centered(name, 470, ctx.font, "#ffffff");
+    centered("Группа: " + (candidateGroup || "—"), 555, "bold 32px Arial", "#d9e6f7");
+    ctx.strokeStyle = "rgba(155,229,255,.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(300, 585); ctx.lineTo(1300, 585); ctx.stroke();
+
+    centered("ОЦЕНКА", 675, "700 28px Arial", "#9be5ff");
+    centered(String(grade), 790, "bold 112px Arial", "#ffd86b");
+    centered("РЕЗУЛЬТАТ: " + sc + " ИЗ " + Q.length + " ПРАВИЛЬНЫХ ОТВЕТОВ", 875, "700 30px Arial", "#ffffff");
+    centered(pct + "% правильных ответов", 925, "26px Arial", "#c5d6ef");
+    centered("Дата: " + new Date().toLocaleDateString("ru-RU"), 980, "22px Arial", "#9eafca");
+    centered("ТЕСТ ПО ОИТ", 1020, "700 18px Arial", "#83dff5");
+
+    canvas.toBlob(function(blob) {
+      if (!blob) {
+        $("m").textContent = "Не удалось создать сертификат. Попробуйте ещё раз.";
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Sertifikat_OIT_" + (candidateName || "participant").replace(/[^\\p{L}\\p{N}-]+/gu, "_") + ".png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    }, "image/png");
+  }
+
+  function fail() { state = "error"; view("err"); }
+
+  // Уход со страницы или переключение вкладки завершает текущую попытку.
+  // При возвращении в эту вкладку тест остаётся заблокированным до перезапуска.
+  function terminateForLeaving() {
+    if (state !== "question" && state !== "answered") return;
+    try { sessionStorage.setItem(leaveLockKey, "1"); } catch (e) {}
+    state = "done";
+    $("candidate-info").textContent = "Участник: " + candidateName + " · Группа: " + candidateGroup;
+    $("elapsed").textContent = "";
+    $("r").textContent = "—";
+    $("m").textContent = "Тест завершён: вы покинули страницу или переключились на другую вкладку. Результат этой попытки не засчитывается.";
+    $("mistakes").textContent = "";
+    $("mistakes").classList.remove("show");
+    view("end");
+  }
+
+  // Если страницу закрыли/перезагрузили/покинули и затем вернулись,
+  // не продолжаем старую попытку.
+  try {
+    if (sessionStorage.getItem(leaveLockKey) === "1") {
+      state = "done";
+      $("elapsed").textContent = "";
+      $("r").textContent = "—";
+      $("m").textContent = "Предыдущая попытка завершена, потому что вы покинули страницу. Эта попытка не была завершена.";
+      $("mistakes").textContent = "";
+      $("mistakes").classList.remove("show");
+      view("end");
+    }
+  } catch (e) {}
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") terminateForLeaving();
+  });
+  window.addEventListener("pagehide", terminateForLeaving);
+
+  window.addEventListener("error", fail);
+  window.addEventListener("unhandledrejection", fail);
+  document.addEventListener("keydown", function (e) {
+    if (state === "question" && /^[1-4]$/.test(e.key)) pick(+e.key - 1);
+  });
+
+  // Best-effort блокировка стандартных горячих клавиш инструментов разработчика.
+  document.addEventListener("keydown", function (e) {
+    var key = String(e.key || "").toLowerCase();
+    var devToolsShortcut =
+      e.key === "F12" ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+      ((e.ctrlKey || e.metaKey) && ["u"].includes(key));
+    if (devToolsShortcut) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, true);
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+  $("go").addEventListener("click", start);
+  $("download-certificate").addEventListener("click", downloadCertificate);
+  ["candidate-name", "candidate-group"].forEach(function (id) {
+    $(id).addEventListener("input", function() {
+      if ($("name-error")) $("name-error").textContent = "";
+    });
+  });
+  ["candidate-name", "candidate-group"].forEach(function (id) {
+    $(id).addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !$("go").disabled) start();
+    });
+  });
+  $("nx").addEventListener("click", next);
+
+  var spinTimer = null;
+  var spinCount = 0;
+  $("spin").addEventListener("click", function () {
+    var btn = $("spin"), number = $("roulette-number"), handle = $("lever-handle");
+    if (btn.disabled || state !== "question") return;
+    spinCount++;
+    var isThirdSpin = spinCount % 3 === 0;
+    var correctPosition = opts.findIndex(function (op) { return op.ok; }) + 1;
+    btn.disabled = true;
+    btn.classList.add("spinning");
+    number.classList.remove("result-pop");
+    // Показываем число сразу, затем быстро перебираем варианты короткой анимацией.
+    number.textContent = String(randomIndex(4) + 1);
+    var ticks = 0;
+    var interval = window.setInterval(function () {
+      ticks++;
+      if (ticks < 5) {
+        number.textContent = String(randomIndex(4) + 1);
+      } else {
+        window.clearInterval(interval);
+        // Каждая третья прокрутка (3-я, 6-я, 9-я и т.д.) показывает правильный номер.
+        number.textContent = String(isThirdSpin ? correctPosition : randomIndex(4) + 1);
+        number.classList.add("result-pop");
+        btn.disabled = false;
+        btn.classList.remove("spinning");
+      }
+    }, 60);
+  });
+
+  restoreSavedResult();
+
+  load().then(function (q) {
+    ALL = q;
+    if (!q.length) return fail();
+    $("go").disabled = false;
+    state = "ready";
+  }).catch(fail);
+})();
+</script>
+
+<script>
+(function(){
+  const canvas=document.getElementById('tech-bg');
+  if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx=canvas.getContext('2d');
+  let w=0,h=0,dpr=1,t=0,particles=[];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2); w=innerWidth; h=innerHeight;
+    canvas.width=w*dpr; canvas.height=h*dpr; canvas.style.width=w+'px'; canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particles=Array.from({length:Math.min(75,Math.floor(w*h/18000))},()=>({
+      x:Math.random()*w,y:Math.random()*h,v:Math.random()*.32+.08,r:Math.random()*1.8+.5,phase:Math.random()*6.28
+    }));
+  }
+  function line(points,alpha=1){
+    ctx.beginPath(); points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+    ctx.strokeStyle='rgba(75,190,255,'+alpha+')';ctx.lineWidth=1.2;ctx.stroke();
+    const p=points[points.length-1];ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,Math.PI*2);ctx.fillStyle='rgba(111,225,255,'+(alpha+.1)+')';ctx.fill();
+  }
+  function drawComputer(){
+    const scale=Math.min(1,Math.max(.58,w/1250));
+    const cx=w*.78, cy=h*.58, mw=300*scale, mh=190*scale;
+    ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=.30;
+    // Monitor frame
+    const x=-mw/2,y=-mh/2;
+    const grad=ctx.createLinearGradient(x,y,x+mw,y+mh);grad.addColorStop(0,'rgba(49,104,151,.34)');grad.addColorStop(1,'rgba(12,28,54,.22)');
+    ctx.fillStyle=grad;ctx.strokeStyle='rgba(101,205,255,.72)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(x,y,mw,mh,13*scale);ctx.fill();ctx.stroke();
+    // Screen glow and scanline
+    ctx.save();ctx.beginPath();ctx.roundRect(x+9*scale,y+9*scale,mw-18*scale,mh-18*scale,7*scale);ctx.clip();
+    ctx.fillStyle='rgba(20,66,103,.42)';ctx.fillRect(x+9*scale,y+9*scale,mw-18*scale,mh-18*scale);
+    for(let k=0;k<6;k++){
+      const yy=y+(35+k*24)*scale;
+      ctx.strokeStyle='rgba(81,198,255,'+(.18+Math.sin(t*.025+k)*.07)+')';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x+25*scale,yy);ctx.lineTo(x+(90+(k%3)*25)*scale,yy);ctx.stroke();
+    }
+    const scan=((t*1.1)%(mh-20*scale))+y+10*scale;
+    ctx.fillStyle='rgba(105,225,255,.20)';ctx.fillRect(x+10*scale,scan,mw-20*scale,2*scale);
+    ctx.restore();
+    // Stand and base
+    ctx.strokeStyle='rgba(112,210,255,.65)';ctx.lineWidth=5*scale;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(0,mh/2);ctx.lineTo(0,mh/2+37*scale);ctx.stroke();
+    ctx.lineWidth=3*scale;ctx.beginPath();ctx.moveTo(-48*scale,mh/2+39*scale);ctx.lineTo(48*scale,mh/2+39*scale);ctx.stroke();
+    // PC tower
+    const tx=mw/2+25*scale, ty=-mh/2+18*scale, tw=67*scale, th=mh-5*scale;
+    ctx.fillStyle='rgba(25,49,77,.55)';ctx.strokeStyle='rgba(104,196,245,.62)';ctx.lineWidth=1.7;
+    ctx.beginPath();ctx.roundRect(tx,ty,tw,th,9*scale);ctx.fill();ctx.stroke();
+    for(let j=0;j<4;j++){ctx.strokeStyle='rgba(105,193,242,.38)';ctx.beginPath();ctx.moveTo(tx+13*scale,ty+(53+j*15)*scale);ctx.lineTo(tx+tw-13*scale,ty+(53+j*15)*scale);ctx.stroke();}
+    ctx.restore();
+  }
+  function draw(){
+    t++;ctx.clearRect(0,0,w,h);
+    // Circuit-board paths along the edges
+    ctx.save();ctx.globalAlpha=.22;
+    const step=58;
+    for(let x=20;x<w;x+=step*2){
+      const yy=(x*1.7)%Math.max(1,h-40)+20;
+      line([[x,yy],[x+25,yy],[x+25,yy+22],[x+54,yy+22]],.22);
+    }
+    ctx.restore();
+    drawComputer();
+    particles.forEach(p=>{
+      p.y-=p.v;if(p.y< -5){p.y=h+5;p.x=Math.random()*w;}
+      const pulse=.35+.35*Math.sin(t*.018+p.phase);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(112,218,255,'+pulse+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.rect(x,y,w,h);return this;};}
+  resize();addEventListener('resize',resize);draw();
+})();
+</script>
+
+</body>
+</html>
