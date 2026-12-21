@@ -530,20 +530,47 @@ h1{max-width:760px;font-size:clamp(35px,6.2vw,59px);letter-spacing:-2px;line-hei
   var ALL = [], Q = [], i = 0, sc = 0, opts = [], wrongAnswers = [], state = "loading", testStartedAt = 0, candidateName = "", candidateGroup = "";
 
   var resultCookieName = "oit_test_last_result";
+  var resultsStorageName = "oit_test_results_by_participant_v1";
+
+  function participantKey(name, group) {
+    return (String(name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("ru-RU") + "|" +
+      String(group || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("ru-RU"));
+  }
+
+  function participantCookieName(name, group) {
+    var value = participantKey(name, group), hash = 2166136261;
+    for (var j = 0; j < value.length; j++) { hash ^= value.charCodeAt(j); hash = Math.imul(hash, 16777619); }
+    return "oit_test_done_" + (hash >>> 0).toString(36);
+  }
+
+  function readAllSavedResults() {
+    try { return JSON.parse(localStorage.getItem(resultsStorageName) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
 
   function saveResultCookie(result) {
-    var value = encodeURIComponent(JSON.stringify(result));
-    // Результат содержит только краткую сводку и помещается в лимит размера cookie.
-    document.cookie = resultCookieName + "=" + value + "; Max-Age=31536000; Path=/; SameSite=Lax";
-    // Резервный вариант для локальных HTML-файлов и браузеров, блокирующих cookies.
+    var results = readAllSavedResults();
+    results[participantKey(result.name, result.group)] = result;
+    try { localStorage.setItem(resultsStorageName, JSON.stringify(results)); } catch (e) {}
+    // Отдельная отметка для каждого участника; срок хранения — один год.
+    document.cookie = participantCookieName(result.name, result.group) + "=1; Max-Age=31536000; Path=/; SameSite=Lax";
+    // Сохраняем последний результат для совместимости со старой версией страницы.
     try { localStorage.setItem(resultCookieName, JSON.stringify(result)); } catch (e) {}
   }
 
-  function readSavedResult() {
-    try {
-      var match = document.cookie.match(new RegExp("(?:^|; )" + resultCookieName + "=([^;]*)"));
-      if (match) return JSON.parse(decodeURIComponent(match[1]));
-    } catch (e) {}
+  function readSavedResult(name, group) {
+    if (name !== undefined && group !== undefined) {
+      var key = participantKey(name, group);
+      var results = readAllSavedResults();
+      if (results[key]) return results[key];
+      try {
+        var cookieName = participantCookieName(name, group);
+        if (document.cookie.split("; ").some(function (part) { return part.indexOf(cookieName + "=1") === 0; })) {
+          return { name: name, group: group, completed: true };
+        }
+      } catch (e) {}
+      return null;
+    }
     try {
       var fallback = localStorage.getItem(resultCookieName);
       if (fallback) return JSON.parse(fallback);
@@ -551,15 +578,28 @@ h1{max-width:760px;font-size:clamp(35px,6.2vw,59px);letter-spacing:-2px;line-hei
     return null;
   }
 
+  function refreshParticipantStatus() {
+    var name = $("candidate-name").value.trim().replace(/\s+/g, " ");
+    var group = $("candidate-group").value.trim().replace(/\s+/g, " ");
+    var saved = name && group ? readSavedResult(name, group) : null;
+    if (!$("saved-result")) return;
+    if (saved) {
+      $("saved-result").textContent = "✓ ТЕСТ УЖЕ ЗАВЕРШЁН. Участник: " + name + " · группа " + group +
+        (saved.grade ? " · оценка " + saved.grade + " · результат " + saved.score + "/" + saved.total + " (" + saved.percent + "%)" : "") +
+        ". Повторное прохождение недоступно.";
+      $("saved-result").style.color = "#f0d48e";
+    } else {
+      $("saved-result").textContent = "";
+    }
+  }
+
   function restoreSavedResult() {
     var saved = readSavedResult();
-    if (!saved) return;
-    if (saved.name) $("candidate-name").value = saved.name;
-    if (saved.group) $("candidate-group").value = saved.group;
-    if ($("saved-result")) {
-      $("saved-result").textContent = "Последний результат сохранён: " + saved.name + " · группа " + saved.group +
-        " · оценка " + saved.grade + " · " + saved.score + "/" + saved.total + " (" + saved.percent + "%) · " + saved.date + ".";
+    if (saved) {
+      if (saved.name) $("candidate-name").value = saved.name;
+      if (saved.group) $("candidate-group").value = saved.group;
     }
+    refreshParticipantStatus();
   }
 
   function view(name) {
@@ -586,6 +626,11 @@ h1{max-width:760px;font-size:clamp(35px,6.2vw,59px);letter-spacing:-2px;line-hei
       return;
     }
     if ($("name-error")) $("name-error").textContent = "";
+    var previousResult = readSavedResult(candidateName, candidateGroup);
+    if (previousResult) {
+      refreshParticipantStatus();
+      return;
+    }
     clearLeaveLock();
     if (!ALL.length) { location.reload(); return; }
     Q = shuffle(ALL); i = 0; sc = 0; wrongAnswers = [];
@@ -835,6 +880,7 @@ h1{max-width:760px;font-size:clamp(35px,6.2vw,59px);letter-spacing:-2px;line-hei
   ["candidate-name", "candidate-group"].forEach(function (id) {
     $(id).addEventListener("input", function() {
       if ($("name-error")) $("name-error").textContent = "";
+      refreshParticipantStatus();
     });
   });
   ["candidate-name", "candidate-group"].forEach(function (id) {
